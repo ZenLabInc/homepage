@@ -2,7 +2,7 @@ export const SITE = {
   name: "ZenLab",
   legalName: "ZenLab Inc.",
   nameJa: "株式会社ZenLab",
-  url: "https://zenlab.co.jp",
+  url: "https://www.zenlab.co.jp",
   domain: "zenlab.co.jp",
   tagline: "AIを含むソフトウェアからハードウェアまで。",
   taglineEn: "From AI software to hardware, end to end.",
