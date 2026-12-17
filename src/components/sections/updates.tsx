@@ -1,23 +1,19 @@
 import { ArrowUpRight } from "lucide-react";
 import type { IconType } from "react-icons";
-import { SiInstagram, SiX, SiYoutube } from "react-icons/si";
+import { SiInstagram, SiX } from "react-icons/si";
 import { SOCIAL } from "@/lib/site";
 import { SectionHeading } from "@/components/section-heading";
-import { YouTubeFacade } from "@/components/youtube-facade";
-import { fetchDevLogVideos } from "@/lib/youtube";
 
 /* 各サービスの公式の色。X は公式の文字色(純黒は使わない)。 */
 const ICONS: Record<(typeof SOCIAL)[number]["label"], { Icon: IconType; tile: string }> = {
   X: { Icon: SiX, tile: "bg-[#0f1419]" },
-  YouTube: { Icon: SiYoutube, tile: "bg-[#ff0000]" },
   Instagram: {
     Icon: SiInstagram,
     tile: "bg-[linear-gradient(45deg,#feda75_0%,#fa7e1e_25%,#d62976_50%,#962fbf_75%,#4f5bd5_100%)]",
   },
 };
 
-export async function Updates() {
-  const videos = await fetchDevLogVideos(3);
+export function Updates() {
   return (
     <section id="updates" className="scroll-mt-16 relative py-16 md:py-20">
       <div className="container mx-auto max-w-5xl">
@@ -26,20 +22,7 @@ export async function Updates() {
           開発の進み具合は、毎週 SNS で発信しています。
         </p>
 
-        {videos.length > 0 && (
-          <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {videos.map((v) => (
-              <li key={v.id}>
-                <YouTubeFacade id={v.id} title={v.title} />
-                <p className="mt-2 text-[13.5px] font-medium leading-snug text-foreground">{v.title}</p>
-                <p className="mt-0.5 font-mono text-[11.5px] text-muted-foreground">
-                  {new Date(v.published).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
-        <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {SOCIAL.map((s) => {
             const { Icon, tile } = ICONS[s.label];
             return (

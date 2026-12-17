@@ -22,6 +22,5 @@ export const SITE = {
 
 export const SOCIAL = [
   { label: "X", handle: "@ZenLab0521", href: "https://x.com/ZenLab0521" },
-  { label: "YouTube", handle: "@ZenLabInc", href: "https://www.youtube.com/@ZenLabInc" },
   { label: "Instagram", handle: "@zenlabinc", href: "https://www.instagram.com/zenlabinc/" },
 ] as const;
