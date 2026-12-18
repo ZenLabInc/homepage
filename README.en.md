@@ -9,7 +9,8 @@ This repository contains the official ZenLab Inc. website. It combines the compa
 - Responsive Japanese landing page
 - Company and service information
 - Validated contact form with basic bot filtering
-- Inquiry email delivery through Amazon SES
+- Inquiry email delivery through Amazon SES, sent from Cloudflare Pages Functions
+- Hosted on Cloudflare Pages (static export plus Pages Functions)
 - Open Graph image, icons, sitemap, and robots metadata
 - Infrastructure definitions for the inquiry-mail permissions
 
@@ -25,7 +26,7 @@ pnpm install
 pnpm dev
 ```
 
-Open <http://localhost:3000>. Local page development does not require AWS. Sending real inquiry email requires a verified SES identity and scoped IAM permissions; never store long-lived AWS credentials in this repository.
+Open <http://localhost:3000>. Local page development does not require AWS. Sending real inquiry email requires a verified SES identity and a send-only key stored as Cloudflare Pages secrets; never store long-lived AWS credentials in this repository.
 
 ## Checks
 
@@ -35,7 +36,7 @@ node --experimental-strip-types --test tests/inquiry.test.mjs
 pnpm build
 ```
 
-See [infra/INQUIRY-MAIL.md](infra/INQUIRY-MAIL.md) for deployment and production-delivery checks.
+Deployment: pushing to `main` deploys to Cloudflare Pages (project `zenlab-homepage`). The inquiry API uses a send-only SES key stored as Pages secrets; see the Japanese README for rotation steps.
 
 ## Project layout
 
@@ -43,7 +44,7 @@ See [infra/INQUIRY-MAIL.md](infra/INQUIRY-MAIL.md) for deployment and production
 - `src/components/`: page sections and UI components
 - `src/lib/`: site metadata, brand definitions, and inquiry logic
 - `public/`: public brand assets
-- `infra/`: AWS infrastructure and operating notes
+- `functions/`: Cloudflare Pages Functions (inquiry API, Markdown negotiation for `/`)
 - `tests/`: inquiry-handler tests
 
 ## License

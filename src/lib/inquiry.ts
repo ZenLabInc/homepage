@@ -13,7 +13,7 @@ export function createInquiryHandler(send: (mail: InquiryMail) => Promise<void>)
   return async function POST(req: Request): Promise<Response> {
     const json = (body: object, status = 200) => Response.json(body, { status });
     const origin = req.headers.get("origin");
-    // Amplify may expose an internal hostname to the SSR handler.
+    // The handler may see an internal hostname; check the browser's Origin instead.
     const allowedOrigins = ["https://zenlab.co.jp", "https://www.zenlab.co.jp"];
     const requestUrl = new URL(req.url);
     if (["localhost", "127.0.0.1"].includes(requestUrl.hostname)) {
