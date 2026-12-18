@@ -8,6 +8,7 @@ import { LOGO_LOWER_PATH, LOGO_UPPER_PATH } from "@/lib/brand";
 export const alt = "ZenLab — AIを含むソフトウェアからハードウェアまで、企画・開発・運用を一貫して行います。";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
 
 const INDIGO = "#4f46e5";
 const SLATE = "#0f172a";
